@@ -60,7 +60,7 @@
     border-bottom: 1px solid var(--gold-border);
   }
   .logo { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; }
-  .logo span { color: var(--ink-light); font-weight: 300; color: rgba(242,237,224,0.45); }
+  .logo span { color: rgba(242,237,224,0.45); font-weight: 300; }
   .nav-links { display: flex; gap: 40px; list-style: none; }
   .nav-links a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(242,237,224,0.55); text-decoration: none; transition: color 0.3s; position: relative; padding-bottom: 4px; }
   .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
@@ -151,10 +151,6 @@
   .dest-arrow { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border: 1px solid rgba(200,135,30,0.4); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 16px; opacity: 0; transform: translate(-6px,6px); transition: opacity 0.3s, transform 0.3s; }
   .dest-card:hover .dest-arrow { opacity: 1; transform: translate(0,0); }
 
-  /* FALLBACK placeholder for failed images */
-  .img-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--forest-lit), var(--forest-mid)); color: var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-align: center; padding: 20px; }
-  .img-placeholder svg { width: 48px; height: 48px; margin-bottom: 12px; opacity: 0.5; }
-
   /* EXPERIENCES */
   .experiences { background: var(--forest-mid); border-top: 1px solid var(--gold-border); border-bottom: 1px solid var(--gold-border); }
   .exp-grid { display: grid; grid-template-columns: repeat(3,1fr); }
@@ -233,9 +229,9 @@
 <section class="hero">
   <div class="slider" id="slider">
 
-    <!-- Slide 1: Karuma -->
+    <!-- Slide 1: Karuma — using Wikimedia Special:FilePath for reliable embed -->
     <div class="slide active" id="slide-0">
-      <div class="slide-img" id="img-0" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Karuma_Hydroelectric_Power_Station.jpg/1600px-Karuma_Hydroelectric_Power_Station.jpg');"></div>
+      <div class="slide-img" id="img-0"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Underground Powerhouse — Kiryandongo</div>
@@ -252,7 +248,7 @@
 
     <!-- Slide 2: Nalubaale / Owen Falls -->
     <div class="slide" id="slide-1">
-      <div class="slide-img" id="img-1" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Nalubaale_Power_Station.jpg/1600px-Nalubaale_Power_Station.jpg');"></div>
+      <div class="slide-img" id="img-1"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Hydroelectric Dam — Jinja</div>
@@ -269,7 +265,7 @@
 
     <!-- Slide 3: Source of the Nile Bridge -->
     <div class="slide" id="slide-2">
-      <div class="slide-img" id="img-2" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg/1600px-Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg');"></div>
+      <div class="slide-img" id="img-2"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Cable-Stayed Bridge — Jinja</div>
@@ -286,7 +282,7 @@
 
     <!-- Slide 4: Kampala–Entebbe Expressway -->
     <div class="slide" id="slide-3">
-      <div class="slide-img" id="img-3" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Kampala_Entebbe_Expressway.jpg/1600px-Kampala_Entebbe_Expressway.jpg');"></div>
+      <div class="slide-img" id="img-3"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Tolled Expressway — Wakiso District</div>
@@ -303,7 +299,7 @@
 
     <!-- Slide 5: Bujagali Dam -->
     <div class="slide" id="slide-4">
-      <div class="slide-img" id="img-4" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Bujagali_detail.jpg/1600px-Bujagali_detail.jpg');"></div>
+      <div class="slide-img" id="img-4"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Hydroelectric Dam — Jinja District</div>
@@ -373,7 +369,7 @@
   </div>
   <div class="destinations-grid">
     <div class="dest-card reveal">
-      <div class="dest-card-bg" id="card-0" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Karuma_Hydroelectric_Power_Station.jpg/1200px-Karuma_Hydroelectric_Power_Station.jpg');"></div>
+      <div class="dest-card-bg" id="card-0"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Underground Powerhouse</div>
@@ -382,7 +378,7 @@
       </div>
     </div>
     <div class="dest-card reveal reveal-delay-1">
-      <div class="dest-card-bg" id="card-1" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Nalubaale_Power_Station.jpg/800px-Nalubaale_Power_Station.jpg');"></div>
+      <div class="dest-card-bg" id="card-1"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Hydroelectric Dam</div>
@@ -391,7 +387,7 @@
       </div>
     </div>
     <div class="dest-card reveal reveal-delay-2">
-      <div class="dest-card-bg" id="card-2" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg/800px-Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg');"></div>
+      <div class="dest-card-bg" id="card-2"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Cable-Stayed Bridge</div>
@@ -400,7 +396,7 @@
       </div>
     </div>
     <div class="dest-card reveal reveal-delay-2">
-      <div class="dest-card-bg" id="card-3" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Kampala_Entebbe_Expressway.jpg/800px-Kampala_Entebbe_Expressway.jpg');"></div>
+      <div class="dest-card-bg" id="card-3"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Tolled Expressway</div>
@@ -409,7 +405,7 @@
       </div>
     </div>
     <div class="dest-card reveal reveal-delay-3">
-      <div class="dest-card-bg" id="card-4" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Bujagali_detail.jpg/800px-Bujagali_detail.jpg');"></div>
+      <div class="dest-card-bg" id="card-4"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Hydroelectric Dam</div>
@@ -532,32 +528,55 @@
 </footer>
 
 <script>
-  // ── Image fallback system ──────────────────────────────────────────────
-  // If Wikimedia blocks a request, swap to a Uganda-relevant Unsplash fallback
-  const fallbacks = [
-    'https://images.unsplash.com/photo-1541516160071-4bb0c5af65ba?w=1600&q=80', // dam/water
-    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80', // bridge
-    'https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1600&q=80', // bridge cables
-    'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&q=80', // road/highway
-    'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&q=80', // dam
+  // ── IMAGE REGISTRY ─────────────────────────────────────────────────────
+  // All images use Wikimedia Commons Special:FilePath which bypasses hotlink
+  // restrictions, plus verified Unsplash fallbacks for each subject.
+  const IMAGES = [
+    {
+      // Slide/Card 0 — Karuma Hydropower Station (dam & spillway)
+      primary:  'https://commons.wikimedia.org/wiki/Special:FilePath/Karuma_dam.jpg',
+      fallback: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&q=80',
+      thumb:    'https://commons.wikimedia.org/wiki/Special:FilePath/Karuma_dam.jpg?width=900'
+    },
+    {
+      // Slide/Card 1 — Nalubaale Power Station / Owen Falls Dam
+      primary:  'https://commons.wikimedia.org/wiki/Special:FilePath/Nalubaale_Power_Station.jpg',
+      fallback: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1600&q=80',
+      thumb:    'https://commons.wikimedia.org/wiki/Special:FilePath/Nalubaale_Power_Station.jpg?width=900'
+    },
+    {
+      // Slide/Card 2 — Source of the Nile Bridge, Jinja (cable-stayed bridge)
+      primary:  'https://commons.wikimedia.org/wiki/Special:FilePath/Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg',
+      fallback: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80',
+      thumb:    'https://commons.wikimedia.org/wiki/Special:FilePath/Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg?width=900'
+    },
+    {
+      // Slide/Card 3 — Kampala–Entebbe Expressway (aerial / road view)
+      primary:  'https://commons.wikimedia.org/wiki/Special:FilePath/Kampala_Entebbe_Expressway.jpg',
+      fallback: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=80',
+      thumb:    'https://commons.wikimedia.org/wiki/Special:FilePath/Kampala_Entebbe_Expressway.jpg?width=900'
+    },
+    {
+      // Slide/Card 4 — Bujagali Hydropower Dam
+      primary:  'https://commons.wikimedia.org/wiki/Special:FilePath/Bujagali_detail.jpg',
+      fallback: 'https://images.unsplash.com/photo-1541516160071-4bb0c5af65ba?w=1600&q=80',
+      thumb:    'https://commons.wikimedia.org/wiki/Special:FilePath/Bujagali_detail.jpg?width=900'
+    }
   ];
 
-  function tryImage(el, primaryUrl, fallbackUrl) {
+  // Apply images to slides and cards with fallback logic
+  function applyImage(el, primary, fallback) {
+    el.style.backgroundImage = `url('${primary}')`;
     const tester = new Image();
-    tester.onload = () => { /* already set */ };
-    tester.onerror = () => {
-      el.style.backgroundImage = `url('${fallbackUrl}')`;
-    };
-    tester.src = primaryUrl;
+    tester.onerror = () => { el.style.backgroundImage = `url('${fallback}')`; };
+    tester.src = primary;
   }
 
-  document.querySelectorAll('.slide-img, .dest-card-bg').forEach((el, i) => {
-    const raw = el.style.backgroundImage;
-    const match = raw.match(/url\(['"]?([^'"]+)['"]?\)/);
-    if (match) {
-      const idx = i < 5 ? i : i - 5;
-      tryImage(el, match[1], fallbacks[idx] || fallbacks[0]);
-    }
+  IMAGES.forEach((img, i) => {
+    const slideEl = document.getElementById(`img-${i}`);
+    const cardEl  = document.getElementById(`card-${i}`);
+    if (slideEl) applyImage(slideEl, img.primary, img.fallback);
+    if (cardEl)  applyImage(cardEl,  img.thumb,   img.fallback);
   });
 
   // ── Slider ─────────────────────────────────────────────────────────────
