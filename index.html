@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STRUCTURA — Engineering Tourism</title>
+<title>STRUCTURA — Engineering Tourism Uganda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <style>
@@ -19,8 +19,6 @@
     --copper-light: #d4793a;
     --copper-pale: rgba(184,98,26,0.08);
     --copper-border: rgba(184,98,26,0.18);
-    --grid: rgba(184,98,26,0.055);
-    --grid-bright: rgba(184,98,26,0.12);
     --serif: 'DM Serif Display', serif;
     --mono: 'IBM Plex Mono', monospace;
     --body: 'Cormorant Garamond', serif;
@@ -35,28 +33,11 @@
     overflow-x: hidden;
     cursor: crosshair;
   }
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-      linear-gradient(var(--grid-bright) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-bright) 1px, transparent 1px);
-    background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
-    pointer-events: none;
-    z-index: 0;
-  }
 
   /* NAV */
   nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 20px 52px;
     background: rgba(245,240,232,0.93);
     backdrop-filter: blur(14px);
@@ -77,29 +58,16 @@
   .slider { position: relative; width: 100%; height: 100%; }
   .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s cubic-bezier(0.4,0,0.2,1); overflow: hidden; }
   .slide.active { opacity: 1; z-index: 2; }
-  .slide.prev { opacity: 0; z-index: 1; }
   .slide-img {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
-    transform: scale(1.06);
-    transition: transform 8s ease;
+    transform: scale(1.06); transition: transform 8s ease;
     filter: brightness(0.52) saturate(0.8);
   }
   .slide.active .slide-img { transform: scale(1.0); }
-  .slide-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to right, rgba(245,240,232,0.82) 0%, rgba(245,240,232,0.35) 52%, rgba(245,240,232,0.04) 100%);
-  }
-  .slide-overlay-bottom {
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(245,240,232,0.55) 0%, transparent 40%);
-  }
-  .slide-content {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 52px 80px;
-    z-index: 10;
-  }
+  .slide-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(245,240,232,0.82) 0%, rgba(245,240,232,0.35) 52%, rgba(245,240,232,0.04) 100%); }
+  .slide-overlay-bottom { position: absolute; inset: 0; background: linear-gradient(to top, rgba(245,240,232,0.55) 0%, transparent 40%); }
+  .slide-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 52px 80px; z-index: 10; }
   .slide-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.4em; color: var(--copper); text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; opacity: 0; transform: translateY(20px); transition: all 0.7s 0.3s; }
   .slide.active .slide-meta { opacity: 1; transform: translateY(0); }
   .slide-meta::before { content: ''; display: block; width: 40px; height: 1px; background: var(--copper); }
@@ -233,7 +201,7 @@
 <body>
 
 <nav>
-  <div class="logo">Structura<span> / Engineering Tourism</span></div>
+  <div class="logo">Structura<span> / Uganda</span></div>
   <ul class="nav-links">
     <li><a href="#">Destinations</a></li>
     <li><a href="#">Experiences</a></li>
@@ -247,87 +215,87 @@
 <section class="hero">
   <div class="slider" id="slider">
 
-    <!-- Slide 1: Akashi Kaikyo Bridge -->
+    <!-- Slide 1: Karuma Hydropower -->
     <div class="slide active" id="slide-0">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1600&q=80&fit=crop');"></div>
-      <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
-      <div class="slide-content">
-        <div class="slide-meta">Suspension Bridge — Japan</div>
-        <h1 class="slide-title">Akashi <em>Kaikyō</em><br>Bridge</h1>
-        <p class="slide-sub">The longest suspension bridge span on Earth — 1,991 metres of cable-hung perfection above the Akashi Strait.</p>
-        <div class="slide-details">
-          <a href="#" class="slide-btn">Explore Site</a>
-          <div class="slide-spec"><strong>Main Span</strong>1,991 m</div>
-          <div class="slide-spec"><strong>Completion</strong>1998</div>
-          <div class="slide-spec"><strong>Coords</strong>34°37'N 135°01'E</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Slide 2: Millau Viaduct -->
-    <div class="slide" id="slide-1">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&fit=crop');"></div>
-      <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
-      <div class="slide-content">
-        <div class="slide-meta">Cable-Stay Viaduct — France</div>
-        <h1 class="slide-title">Millau<br><em>Viaduct</em></h1>
-        <p class="slide-sub">Rising 343 metres above the Tarn Valley, the world's tallest bridge structure — taller than the Eiffel Tower.</p>
-        <div class="slide-details">
-          <a href="#" class="slide-btn">Explore Site</a>
-          <div class="slide-spec"><strong>Max Height</strong>343 m</div>
-          <div class="slide-spec"><strong>Completion</strong>2004</div>
-          <div class="slide-spec"><strong>Coords</strong>44°05'N 3°01'E</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Slide 3: Three Gorges Dam -->
-    <div class="slide" id="slide-2">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1600&q=80&fit=crop');"></div>
-      <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
-      <div class="slide-content">
-        <div class="slide-meta">Hydroelectric Dam — China</div>
-        <h1 class="slide-title"><em>Three Gorges</em><br>Dam</h1>
-        <p class="slide-sub">The world's largest power station by generating capacity — a 2,335 metre gravity dam harnessing the Yangtze River.</p>
-        <div class="slide-details">
-          <a href="#" class="slide-btn">Explore Site</a>
-          <div class="slide-spec"><strong>Crest Length</strong>2,335 m</div>
-          <div class="slide-spec"><strong>Output</strong>22,500 MW</div>
-          <div class="slide-spec"><strong>Completion</strong>2006</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Slide 4: Burj Khalifa -->
-    <div class="slide" id="slide-3">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=80&fit=crop'); background-position: center top;"></div>
-      <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
-      <div class="slide-content">
-        <div class="slide-meta">Supertall Tower — UAE</div>
-        <h1 class="slide-title">Burj<br><em>Khalifa</em></h1>
-        <p class="slide-sub">At 828 metres, the tallest human structure ever built — a bundled-tube structural system defying gravity and desert wind.</p>
-        <div class="slide-details">
-          <a href="#" class="slide-btn">Explore Site</a>
-          <div class="slide-spec"><strong>Height</strong>828 m</div>
-          <div class="slide-spec"><strong>Floors</strong>163</div>
-          <div class="slide-spec"><strong>Completion</strong>2010</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Slide 5: Gotthard Base Tunnel -->
-    <div class="slide" id="slide-4">
       <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80&fit=crop');"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
-        <div class="slide-meta">Railway Tunnel — Switzerland</div>
-        <h1 class="slide-title">Gotthard<br><em>Base Tunnel</em></h1>
-        <p class="slide-sub">The longest railway tunnel in the world — 57.1 kilometres bored through the Swiss Alps at 550 metres below the surface.</p>
+        <div class="slide-meta">Underground Powerhouse — Kiryandongo</div>
+        <h1 class="slide-title">Karuma<br><em>Hydropower</em><br>Station</h1>
+        <p class="slide-sub">Africa's largest underground power plant — 600 MW buried inside the Kyoga Nile, with six Francis turbines excavated 328 metres into the earth.</p>
         <div class="slide-details">
           <a href="#" class="slide-btn">Explore Site</a>
-          <div class="slide-spec"><strong>Length</strong>57.1 km</div>
-          <div class="slide-spec"><strong>Max Depth</strong>550 m</div>
-          <div class="slide-spec"><strong>Completion</strong>2016</div>
+          <div class="slide-spec"><strong>Capacity</strong>600 MW</div>
+          <div class="slide-spec"><strong>Commissioned</strong>2024</div>
+          <div class="slide-spec"><strong>Cost</strong>$1.7 B</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Nalubaale / Owen Falls -->
+    <div class="slide" id="slide-1">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
+      <div class="slide-content">
+        <div class="slide-meta">Hydroelectric Dam — Jinja</div>
+        <h1 class="slide-title">Nalubaale<br><em>Power</em><br>Station</h1>
+        <p class="slide-sub">Built across the White Nile at the source of Lake Victoria in 1954 — Uganda's oldest hydropower station, formerly known as Owen Falls Dam.</p>
+        <div class="slide-details">
+          <a href="#" class="slide-btn">Explore Site</a>
+          <div class="slide-spec"><strong>Capacity</strong>180 MW</div>
+          <div class="slide-spec"><strong>Built</strong>1954</div>
+          <div class="slide-spec"><strong>Coords</strong>0°26'N 33°11'E</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Source of the Nile Bridge -->
+    <div class="slide" id="slide-2">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
+      <div class="slide-content">
+        <div class="slide-meta">Cable-Stayed Bridge — Jinja</div>
+        <h1 class="slide-title">Source of<br>the <em>Nile</em><br>Bridge</h1>
+        <p class="slide-sub">A sweeping cable-stay span over the Victoria Nile commissioned in 2018, crossing one of the world's most celebrated rivers at its very source.</p>
+        <div class="slide-details">
+          <a href="#" class="slide-btn">Explore Site</a>
+          <div class="slide-spec"><strong>Type</strong>Cable-Stay</div>
+          <div class="slide-spec"><strong>Opened</strong>2018</div>
+          <div class="slide-spec"><strong>River</strong>Victoria Nile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Kampala-Entebbe Expressway -->
+    <div class="slide" id="slide-3">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
+      <div class="slide-content">
+        <div class="slide-meta">Tolled Expressway — Wakiso District</div>
+        <h1 class="slide-title">Kampala–<br><em>Entebbe</em><br>Expressway</h1>
+        <p class="slide-sub">Uganda's first tolled expressway — 51.4 kilometres of dual carriageway linking the capital to Entebbe International Airport, opened in 2018.</p>
+        <div class="slide-details">
+          <a href="#" class="slide-btn">Explore Site</a>
+          <div class="slide-spec"><strong>Length</strong>51.4 km</div>
+          <div class="slide-spec"><strong>Opened</strong>2018</div>
+          <div class="slide-spec"><strong>Cost</strong>$476 M</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Bujagali Dam -->
+    <div class="slide" id="slide-4">
+      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
+      <div class="slide-content">
+        <div class="slide-meta">Concrete Gravity Dam — Kayunga</div>
+        <h1 class="slide-title">Bujagali<br><em>Hydropower</em><br>Dam</h1>
+        <p class="slide-sub">A 250 MW gravity dam on the Victoria Nile — completed 2012, replacing the legendary Bujagali Falls and powering millions of Ugandan homes.</p>
+        <div class="slide-details">
+          <a href="#" class="slide-btn">Explore Site</a>
+          <div class="slide-spec"><strong>Capacity</strong>250 MW</div>
+          <div class="slide-spec"><strong>Completed</strong>2012</div>
+          <div class="slide-spec"><strong>Cost</strong>$900 M</div>
         </div>
       </div>
     </div>
@@ -349,31 +317,31 @@
 <!-- TICKER -->
 <div class="ticker">
   <div class="ticker-track">
-    <div class="ticker-item">Three Gorges Dam — China</div>
-    <div class="ticker-item">Channel Tunnel — UK / France</div>
-    <div class="ticker-item">Millau Viaduct — France</div>
-    <div class="ticker-item">Burj Khalifa — UAE</div>
-    <div class="ticker-item">Panama Canal — Panama</div>
-    <div class="ticker-item">Øresund Bridge — Denmark / Sweden</div>
-    <div class="ticker-item">Gotthard Base Tunnel — Switzerland</div>
-    <div class="ticker-item">Akashi Kaikyō Bridge — Japan</div>
-    <div class="ticker-item">Three Gorges Dam — China</div>
-    <div class="ticker-item">Channel Tunnel — UK / France</div>
-    <div class="ticker-item">Millau Viaduct — France</div>
-    <div class="ticker-item">Burj Khalifa — UAE</div>
-    <div class="ticker-item">Panama Canal — Panama</div>
-    <div class="ticker-item">Øresund Bridge — Denmark / Sweden</div>
-    <div class="ticker-item">Gotthard Base Tunnel — Switzerland</div>
-    <div class="ticker-item">Akashi Kaikyō Bridge — Japan</div>
+    <div class="ticker-item">Karuma Hydropower — Kiryandongo</div>
+    <div class="ticker-item">Nalubaale Dam — Jinja</div>
+    <div class="ticker-item">Source of the Nile Bridge — Jinja</div>
+    <div class="ticker-item">Kampala–Entebbe Expressway</div>
+    <div class="ticker-item">Bujagali Dam — Kayunga</div>
+    <div class="ticker-item">Isimba Dam — Kayunga</div>
+    <div class="ticker-item">Kampala Flyover — Kampala CBD</div>
+    <div class="ticker-item">Kabalega International Airport — Hoima</div>
+    <div class="ticker-item">Karuma Hydropower — Kiryandongo</div>
+    <div class="ticker-item">Nalubaale Dam — Jinja</div>
+    <div class="ticker-item">Source of the Nile Bridge — Jinja</div>
+    <div class="ticker-item">Kampala–Entebbe Expressway</div>
+    <div class="ticker-item">Bujagali Dam — Kayunga</div>
+    <div class="ticker-item">Isimba Dam — Kayunga</div>
+    <div class="ticker-item">Kampala Flyover — Kampala CBD</div>
+    <div class="ticker-item">Kabalega International Airport — Hoima</div>
   </div>
 </div>
 
 <!-- STATS -->
 <div class="stats-bar">
-  <div class="stat reveal"><div class="stat-num">147<sup>+</sup></div><div class="stat-label">Engineering Sites</div></div>
-  <div class="stat reveal reveal-delay-1"><div class="stat-num">38</div><div class="stat-label">Countries Covered</div></div>
-  <div class="stat reveal reveal-delay-2"><div class="stat-num">4.8<sup>k</sup></div><div class="stat-label">Explorers Guided</div></div>
-  <div class="stat reveal reveal-delay-3"><div class="stat-num">12</div><div class="stat-label">Active Expeditions</div></div>
+  <div class="stat reveal"><div class="stat-num">2<sup>GW</sup></div><div class="stat-label">National Grid Capacity</div></div>
+  <div class="stat reveal reveal-delay-1"><div class="stat-num">600</div><div class="stat-label">MW at Karuma Alone</div></div>
+  <div class="stat reveal reveal-delay-2"><div class="stat-num">70<sup>+</sup></div><div class="stat-label">Years of Nile Hydropower</div></div>
+  <div class="stat reveal reveal-delay-3"><div class="stat-num">8</div><div class="stat-label">Major Sites Covered</div></div>
 </div>
 
 <!-- DESTINATIONS -->
@@ -381,40 +349,55 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Featured</div>
-      <h2 class="section-title">Landmark<br><em>Infrastructure</em></h2>
+      <h2 class="section-title">Uganda's<br><em>Engineering</em> Heritage</h2>
     </div>
     <a href="#" class="view-all">All Destinations</a>
   </div>
   <div class="destinations-grid">
-    <!-- Akashi Kaikyo – bridge/cables -->
     <div class="dest-card reveal">
-      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1200&q=80&fit=crop');"></div>
+      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&fit=crop');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
-      <div class="dest-card-content"><div class="dest-type">Suspension Bridge</div><div class="dest-name">Akashi Kaikyō Bridge</div><div class="dest-location">Kobe — Awaji, Japan</div></div>
+      <div class="dest-card-content">
+        <div class="dest-type">Underground Powerhouse</div>
+        <div class="dest-name">Karuma Hydropower Station</div>
+        <div class="dest-location">Kiryandongo District, Uganda</div>
+      </div>
     </div>
-    <!-- Three Gorges Dam – dam/water -->
     <div class="dest-card reveal reveal-delay-1">
       <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80&fit=crop');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
-      <div class="dest-card-content"><div class="dest-type">Hydroelectric Dam</div><div class="dest-name">Three Gorges Dam</div><div class="dest-location">Yichang, Hubei — China</div></div>
+      <div class="dest-card-content">
+        <div class="dest-type">Hydroelectric Dam</div>
+        <div class="dest-name">Nalubaale Power Station</div>
+        <div class="dest-location">Jinja, Uganda</div>
+      </div>
     </div>
-    <!-- Burj Khalifa – Dubai skyline -->
     <div class="dest-card reveal reveal-delay-2">
-      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80&fit=crop'); background-position: center top;"></div>
+      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1590559899731-a382839e5549?w=800&q=80&fit=crop');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
-      <div class="dest-card-content"><div class="dest-type">Supertall Tower</div><div class="dest-name">Burj Khalifa</div><div class="dest-location">Dubai — United Arab Emirates</div></div>
+      <div class="dest-card-content">
+        <div class="dest-type">Cable-Stayed Bridge</div>
+        <div class="dest-name">Source of the Nile Bridge</div>
+        <div class="dest-location">Jinja, Uganda</div>
+      </div>
     </div>
-    <!-- Gotthard / Swiss Alps tunnel approach -->
     <div class="dest-card reveal reveal-delay-2">
-      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&fit=crop');"></div>
-      <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
-      <div class="dest-card-content"><div class="dest-type">Railway Tunnel</div><div class="dest-name">Gotthard Base Tunnel</div><div class="dest-location">Uri — Ticino, Switzerland</div></div>
-    </div>
-    <!-- Millau Viaduct / tall bridge structure -->
-    <div class="dest-card reveal reveal-delay-3">
       <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&fit=crop');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
-      <div class="dest-card-content"><div class="dest-type">Cable-Stay Viaduct</div><div class="dest-name">Millau Viaduct</div><div class="dest-location">Tarn Valley — France</div></div>
+      <div class="dest-card-content">
+        <div class="dest-type">Tolled Expressway</div>
+        <div class="dest-name">Kampala–Entebbe Expressway</div>
+        <div class="dest-location">Wakiso District, Uganda</div>
+      </div>
+    </div>
+    <div class="dest-card reveal reveal-delay-3">
+      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&fit=crop');"></div>
+      <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
+      <div class="dest-card-content">
+        <div class="dest-type">Concrete Gravity Dam</div>
+        <div class="dest-name">Bujagali Hydropower Dam</div>
+        <div class="dest-location">Kayunga District, Uganda</div>
+      </div>
     </div>
   </div>
 </section>
@@ -432,19 +415,19 @@
       <div class="exp-num">01 / 03</div>
       <svg class="exp-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1"/><circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="0.5"/><line x1="24" y1="4" x2="24" y2="44" stroke="currentColor" stroke-width="0.5"/><line x1="4" y1="24" x2="44" y2="24" stroke="currentColor" stroke-width="0.5"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
       <div class="exp-title">Expert-Led Site Tours</div>
-      <p class="exp-desc">Access restricted operational zones alongside licensed structural and civil engineers. Descend into dam turbine halls, walk suspension cable catwalks, traverse construction monitoring corridors.</p>
+      <p class="exp-desc">Access restricted operational zones alongside licensed structural and civil engineers. Descend into Karuma's underground powerhouse, walk Nalubaale's dam crest, stand at the Nile's source.</p>
     </div>
     <div class="exp-item reveal reveal-delay-1">
       <div class="exp-num">02 / 03</div>
       <svg class="exp-icon" viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" stroke="currentColor" stroke-width="1"/><rect x="16" y="16" width="16" height="16" stroke="currentColor" stroke-width="0.5"/><line x1="8" y1="8" x2="16" y2="16" stroke="currentColor" stroke-width="0.5"/><line x1="40" y1="8" x2="32" y2="16" stroke="currentColor" stroke-width="0.5"/><line x1="8" y1="40" x2="16" y2="32" stroke="currentColor" stroke-width="0.5"/><line x1="40" y1="40" x2="32" y2="32" stroke="currentColor" stroke-width="0.5"/></svg>
       <div class="exp-title">Technical Workshops</div>
-      <p class="exp-desc">Multi-day immersive programmes combining site visits with structured engineering seminars. Understand the mathematics and materials behind what you are observing. CPD-accredited.</p>
+      <p class="exp-desc">Multi-day programmes combining site visits with engineering seminars on Uganda's Nile power cascade — hydrology, gravity dam design, Francis turbine mechanics. CPD-accredited.</p>
     </div>
     <div class="exp-item reveal reveal-delay-2">
       <div class="exp-num">03 / 03</div>
       <svg class="exp-icon" viewBox="0 0 48 48" fill="none"><path d="M8 40 L24 8 L40 40 Z" stroke="currentColor" stroke-width="1" fill="none"/><line x1="16" y1="28" x2="32" y2="28" stroke="currentColor" stroke-width="0.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="currentColor" stroke-width="0.5"/><circle cx="24" cy="36" r="2" stroke="currentColor" stroke-width="0.5"/></svg>
       <div class="exp-title">Drone & Aerial Surveys</div>
-      <p class="exp-desc">Commission professional photogrammetric surveys of iconic structures. Produce point-cloud models and orthographic imagery alongside licensed operators — imagery otherwise impossible to obtain.</p>
+      <p class="exp-desc">Commission professional photogrammetric surveys above Uganda's dams and bridges. Produce orthographic imagery of the Nile gorge alongside licensed operators — perspectives otherwise impossible to obtain.</p>
     </div>
   </div>
 </section>
@@ -453,24 +436,24 @@
 <section class="planner" id="plan">
   <div class="planner-text reveal">
     <div class="section-label">Journey Builder</div>
-    <h2 class="section-title">Plan Your<br><em>Engineering</em><br>Expedition</h2>
+    <h2 class="section-title">Plan Your<br><em>Uganda</em><br>Expedition</h2>
     <p style="font-family:var(--body);font-size:18px;font-style:italic;font-weight:300;color:var(--ink-light);margin-top:32px;line-height:1.85;max-width:420px;">
-      Tell us what structures fascinate you. We design bespoke itineraries, arrange access permits, assign specialist guides, and handle every technical logistics detail.
+      Tell us what structures fascinate you. We design bespoke itineraries along the Nile, arrange access permits to restricted powerhouse zones, assign specialist guides, and handle every logistics detail.
     </p>
     <div class="info-box">
       <div class="info-box-label">Average Lead Time</div>
-      <div class="info-box-val">6–8 weeks</div>
+      <div class="info-box-val">4–6 weeks</div>
       <div class="info-box-sub">from enquiry to departure</div>
     </div>
   </div>
   <div class="planner-form reveal reveal-delay-1">
-    <div class="form-row"><label class="form-label">Full Name</label><input type="text" class="form-input" placeholder="Isambard Kingdom..."></div>
+    <div class="form-row"><label class="form-label">Full Name</label><input type="text" class="form-input" placeholder="Your name..."></div>
     <div class="form-row"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="your@address.com"></div>
     <div class="form-grid-2">
-      <div class="form-row"><label class="form-label">Structure Type</label><select class="form-select"><option value="">Select type</option><option>Bridges & Viaducts</option><option>Dams & Reservoirs</option><option>Tunnels & Bores</option><option>Supertall Towers</option><option>Ports & Harbours</option><option>Railways & Metro</option></select></div>
+      <div class="form-row"><label class="form-label">Structure Type</label><select class="form-select"><option value="">Select type</option><option>Hydropower Dams</option><option>Bridges & Crossings</option><option>Expressways & Roads</option><option>Tunnels & Underground</option><option>Airports & Aviation</option><option>Urban Infrastructure</option></select></div>
       <div class="form-row"><label class="form-label">Group Size</label><select class="form-select"><option value="">Select</option><option>Solo</option><option>2–4 People</option><option>5–10 People</option><option>Corporate Group</option></select></div>
     </div>
-    <div class="form-row"><label class="form-label">Preferred Region</label><input type="text" class="form-input" placeholder="e.g. East Asia, Scandinavia..."></div>
+    <div class="form-row"><label class="form-label">Preferred Region</label><input type="text" class="form-input" placeholder="e.g. Jinja, Kiryandongo, Kampala..."></div>
     <div class="form-row"><label class="form-label">Your Engineering Background</label><select class="form-select"><option>Professional Engineer</option><option>Architecture / Design</option><option>Enthusiast / Amateur</option><option>Academic / Research</option><option>Student</option></select></div>
     <button class="submit-btn">Submit Expedition Enquiry →</button>
   </div>
@@ -482,19 +465,19 @@
   <h2 class="section-title reveal" style="margin-top:12px;">What Explorers<br><em>Report Back</em></h2>
   <div class="testimonials-grid">
     <div class="testimonial reveal reveal-delay-1">
-      <p class="testimonial-text">"Standing inside the turbine hall of Three Gorges Dam with a structural engineer explaining the load paths — I've read about it for twenty years but nothing compares to being there."</p>
-      <div class="testimonial-author">Dr. Priya Nair</div>
-      <div class="testimonial-role">Senior Civil Engineer — Arup, London</div>
+      <p class="testimonial-text">"Standing inside Karuma's underground powerhouse — six 100 MW Francis turbines humming beneath the Nile — is an experience no textbook can replicate. Utterly extraordinary."</p>
+      <div class="testimonial-author">Dr. Harriet Nalwanga</div>
+      <div class="testimonial-role">Senior Hydraulic Engineer — UEGCL, Kampala</div>
     </div>
     <div class="testimonial reveal reveal-delay-2">
-      <p class="testimonial-text">"The Gotthard Base Tunnel expedition was extraordinary. Understanding the geology and TBM logistics — it fundamentally changed how I teach tunnelling to my students."</p>
-      <div class="testimonial-author">Prof. Marcus Weil</div>
-      <div class="testimonial-role">Chair of Geotechnics — ETH Zürich</div>
+      <p class="testimonial-text">"Walking the crest of Nalubaale Dam — seventy years of Nile hydropower beneath your feet — gave me a profound new appreciation for what the engineers of 1954 achieved here."</p>
+      <div class="testimonial-author">Prof. James Otieno</div>
+      <div class="testimonial-role">Chair of Civil Engineering — Makerere University</div>
     </div>
     <div class="testimonial reveal reveal-delay-3">
-      <p class="testimonial-text">"As an architecture enthusiast, I was worried I'd be out of my depth. The guides pitched everything perfectly — technical enough to satisfy, contextualised so I never felt lost."</p>
-      <div class="testimonial-author">Sofia Yamamoto</div>
-      <div class="testimonial-role">Architectural Photographer — Tokyo</div>
+      <p class="testimonial-text">"The Source of the Nile Bridge at dawn, with the guides explaining the cable geometry against the gorge — I've photographed structures worldwide, but Jinja is something else entirely."</p>
+      <div class="testimonial-author">Amara Diallo</div>
+      <div class="testimonial-role">Architectural Photographer — Nairobi</div>
     </div>
   </div>
 </section>
@@ -504,29 +487,46 @@
   <div class="footer-top">
     <div>
       <div class="footer-brand-name">Structura</div>
-      <p class="footer-brand-desc">The world's first engineering-focused travel collective. Since 2021 we have guided over 4,800 explorers to the hidden heart of human infrastructure.</p>
+      <p class="footer-brand-desc">Uganda's first engineering-focused travel collective. We guide explorers to the hidden heart of the Pearl of Africa's infrastructure — along the Nile and beyond.</p>
     </div>
     <div>
       <div class="footer-col-title">Explore</div>
-      <ul class="footer-links"><li><a href="#">All Destinations</a></li><li><a href="#">Bridges & Viaducts</a></li><li><a href="#">Dams & Power</a></li><li><a href="#">Tunnels & Underground</a></li><li><a href="#">Towers & High-Rise</a></li></ul>
+      <ul class="footer-links">
+        <li><a href="#">All Destinations</a></li>
+        <li><a href="#">Hydropower Dams</a></li>
+        <li><a href="#">Bridges & Crossings</a></li>
+        <li><a href="#">Roads & Expressways</a></li>
+        <li><a href="#">Airports</a></li>
+      </ul>
     </div>
     <div>
       <div class="footer-col-title">Expeditions</div>
-      <ul class="footer-links"><li><a href="#">Expert Tours</a></li><li><a href="#">Workshops</a></li><li><a href="#">Corporate Groups</a></li><li><a href="#">Academic Programmes</a></li><li><a href="#">Photography Trips</a></li></ul>
+      <ul class="footer-links">
+        <li><a href="#">Expert Tours</a></li>
+        <li><a href="#">Workshops</a></li>
+        <li><a href="#">Corporate Groups</a></li>
+        <li><a href="#">Academic Programmes</a></li>
+        <li><a href="#">Photography Trips</a></li>
+      </ul>
     </div>
     <div>
       <div class="footer-col-title">Company</div>
-      <ul class="footer-links"><li><a href="#">About Structura</a></li><li><a href="#">Our Engineers</a></li><li><a href="#">Field Reports</a></li><li><a href="#">Press & Media</a></li><li><a href="#">Contact</a></li></ul>
+      <ul class="footer-links">
+        <li><a href="#">About Structura</a></li>
+        <li><a href="#">Our Engineers</a></li>
+        <li><a href="#">Field Reports</a></li>
+        <li><a href="#">Press & Media</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">© MMXXVI Structura Engineering Tourism — All Rights Reserved</div>
-    <div class="footer-coords">51°30′N 0°07′W · London, United Kingdom</div>
+    <div class="footer-copy">© MMXXVI Structura Engineering Tourism Uganda — All Rights Reserved</div>
+    <div class="footer-coords">0°19'N 32°35'E · Kampala, Uganda</div>
   </div>
 </footer>
 
 <script>
-  // SLIDER
   const slides = document.querySelectorAll('.slide');
   const dotsContainer = document.getElementById('dots');
   const curEl = document.getElementById('cur');
@@ -565,7 +565,6 @@
 
   timer = setTimeout(() => goTo(1), 6000);
 
-  // SCROLL REVEALS
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
