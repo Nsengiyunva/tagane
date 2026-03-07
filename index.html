@@ -112,7 +112,7 @@
     background-size: cover; background-position: center;
     transform: scale(1.06); transition: transform 9s ease;
     /* Teal-tinted darkening — matching screenshot exactly */
-    filter: brightness(0.55) saturate(0.7);
+    filter: brightness(0.82) saturate(0.9);
   }
   .slide.active .slide-img { transform: scale(1); }
 
@@ -121,18 +121,18 @@
     position: absolute; inset: 0;
     background: linear-gradient(
       160deg,
-      rgba(13,42,46,0.72) 0%,
-      rgba(13,42,46,0.55) 50%,
-      rgba(13,42,46,0.35) 100%
+      rgba(13,42,46,0.42) 0%,
+      rgba(13,42,46,0.28) 50%,
+      rgba(13,42,46,0.15) 100%
     );
   }
   .slide-vignette {
     position: absolute; inset: 0;
-    background: linear-gradient(to right, rgba(13,42,46,0.75) 0%, rgba(13,42,46,0.3) 55%, transparent 100%);
+    background: linear-gradient(to right, rgba(13,42,46,0.55) 0%, rgba(13,42,46,0.18) 55%, transparent 100%);
   }
   .slide-vignette-bottom {
     position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(13,42,46,0.70) 0%, transparent 50%);
+    background: linear-gradient(to top, rgba(13,42,46,0.55) 0%, transparent 50%);
   }
 
   .slide-content {
@@ -335,17 +335,17 @@
   .dest-card-bg {
     position: absolute; inset: 0; background-size: cover; background-position: center;
     transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
-    filter: brightness(0.58) saturate(0.65);
+    filter: brightness(0.78) saturate(0.85);
   }
-  .dest-card:hover .dest-card-bg { transform: scale(1.06); filter: brightness(0.68) saturate(0.75); }
+  .dest-card:hover .dest-card-bg { transform: scale(1.06); filter: brightness(0.90) saturate(0.95); }
   /* Teal overlay on cards */
   .dest-card-teal {
     position: absolute; inset: 0;
-    background: linear-gradient(160deg, rgba(13,42,46,0.55) 0%, rgba(13,42,46,0.15) 100%);
+    background: linear-gradient(160deg, rgba(13,42,46,0.25) 0%, rgba(13,42,46,0.05) 100%);
   }
   .dest-card-overlay {
     position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(13,42,46,0.95) 0%, rgba(13,42,46,0.15) 55%, transparent 100%);
+    background: linear-gradient(to top, rgba(13,42,46,0.88) 0%, rgba(13,42,46,0.08) 45%, transparent 100%);
   }
   .dest-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 28px; z-index: 2; }
   .dest-type {
