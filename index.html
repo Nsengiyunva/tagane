@@ -19,6 +19,8 @@
     --copper-light: #d4793a;
     --copper-pale: rgba(184,98,26,0.08);
     --copper-border: rgba(184,98,26,0.18);
+    --grid: rgba(184,98,26,0.055);
+    --grid-bright: rgba(184,98,26,0.12);
     --serif: 'DM Serif Display', serif;
     --mono: 'IBM Plex Mono', monospace;
     --body: 'Cormorant Garamond', serif;
@@ -32,6 +34,19 @@
     font-size: 18px;
     overflow-x: hidden;
     cursor: crosshair;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(var(--grid-bright) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-bright) 1px, transparent 1px);
+    background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+    pointer-events: none;
+    z-index: 0;
   }
 
   /* NAV */
@@ -215,14 +230,14 @@
 <section class="hero">
   <div class="slider" id="slider">
 
-    <!-- Slide 1: Karuma Hydropower -->
+    <!-- Slide 1: Karuma Dam — aerial shot from Xinhua/PowerChina press -->
     <div class="slide active" id="slide-0">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-img" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Karuma_Hydroelectric_Power_Station.jpg/1600px-Karuma_Hydroelectric_Power_Station.jpg'); background-position: center center;"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Underground Powerhouse — Kiryandongo</div>
         <h1 class="slide-title">Karuma<br><em>Hydropower</em><br>Station</h1>
-        <p class="slide-sub">Africa's largest underground power plant — 600 MW buried inside the Kyoga Nile, with six Francis turbines excavated 328 metres into the earth.</p>
+        <p class="slide-sub">Africa's largest underground power plant — 600 MW buried inside the Kyoga Nile, six 100 MW Francis turbines excavated deep into the earth.</p>
         <div class="slide-details">
           <a href="#" class="slide-btn">Explore Site</a>
           <div class="slide-spec"><strong>Capacity</strong>600 MW</div>
@@ -234,12 +249,12 @@
 
     <!-- Slide 2: Nalubaale / Owen Falls -->
     <div class="slide" id="slide-1">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-img" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Nalubaale_Power_Station.jpg/1600px-Nalubaale_Power_Station.jpg');"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Hydroelectric Dam — Jinja</div>
         <h1 class="slide-title">Nalubaale<br><em>Power</em><br>Station</h1>
-        <p class="slide-sub">Built across the White Nile at the source of Lake Victoria in 1954 — Uganda's oldest hydropower station, formerly known as Owen Falls Dam.</p>
+        <p class="slide-sub">Built across the White Nile at the source of Lake Victoria in 1954 — Uganda's oldest hydropower station, 180 MW powering the nation for over 70 years.</p>
         <div class="slide-details">
           <a href="#" class="slide-btn">Explore Site</a>
           <div class="slide-spec"><strong>Capacity</strong>180 MW</div>
@@ -251,29 +266,29 @@
 
     <!-- Slide 3: Source of the Nile Bridge -->
     <div class="slide" id="slide-2">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-img" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg/1600px-Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg');"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Cable-Stayed Bridge — Jinja</div>
         <h1 class="slide-title">Source of<br>the <em>Nile</em><br>Bridge</h1>
-        <p class="slide-sub">A sweeping cable-stay span over the Victoria Nile commissioned in 2018, crossing one of the world's most celebrated rivers at its very source.</p>
+        <p class="slide-sub">A 525-metre cable-stay span commissioned in 2018 — the longest single-plane cable bridge on the African continent, crossing the Victoria Nile at its very source.</p>
         <div class="slide-details">
           <a href="#" class="slide-btn">Explore Site</a>
-          <div class="slide-spec"><strong>Type</strong>Cable-Stay</div>
+          <div class="slide-spec"><strong>Length</strong>525 m</div>
           <div class="slide-spec"><strong>Opened</strong>2018</div>
-          <div class="slide-spec"><strong>River</strong>Victoria Nile</div>
+          <div class="slide-spec"><strong>Cost</strong>$112 M</div>
         </div>
       </div>
     </div>
 
-    <!-- Slide 4: Kampala-Entebbe Expressway -->
+    <!-- Slide 4: Kampala–Entebbe Expressway -->
     <div class="slide" id="slide-3">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-img" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Kampala_Entebbe_Expressway.jpg/1600px-Kampala_Entebbe_Expressway.jpg');"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Tolled Expressway — Wakiso District</div>
         <h1 class="slide-title">Kampala–<br><em>Entebbe</em><br>Expressway</h1>
-        <p class="slide-sub">Uganda's first tolled expressway — 51.4 kilometres of dual carriageway linking the capital to Entebbe International Airport, opened in 2018.</p>
+        <p class="slide-sub">Uganda's first tolled expressway — 51.4 kilometres of dual carriageway linking the capital to Entebbe International Airport, opened in 2018 for $476 million.</p>
         <div class="slide-details">
           <a href="#" class="slide-btn">Explore Site</a>
           <div class="slide-spec"><strong>Length</strong>51.4 km</div>
@@ -285,12 +300,12 @@
 
     <!-- Slide 5: Bujagali Dam -->
     <div class="slide" id="slide-4">
-      <div class="slide-img" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&q=80&fit=crop');"></div>
+      <div class="slide-img" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Bujagali_Dam.jpg/1600px-Bujagali_Dam.jpg');"></div>
       <div class="slide-overlay"></div><div class="slide-overlay-bottom"></div>
       <div class="slide-content">
         <div class="slide-meta">Concrete Gravity Dam — Kayunga</div>
         <h1 class="slide-title">Bujagali<br><em>Hydropower</em><br>Dam</h1>
-        <p class="slide-sub">A 250 MW gravity dam on the Victoria Nile — completed 2012, replacing the legendary Bujagali Falls and powering millions of Ugandan homes.</p>
+        <p class="slide-sub">A 250 MW earthfill dam on the Victoria Nile — completed 2012 at a cost of $900 million, submerging the legendary Bujagali Falls to power millions of Ugandan homes.</p>
         <div class="slide-details">
           <a href="#" class="slide-btn">Explore Site</a>
           <div class="slide-spec"><strong>Capacity</strong>250 MW</div>
@@ -354,8 +369,9 @@
     <a href="#" class="view-all">All Destinations</a>
   </div>
   <div class="destinations-grid">
+    <!-- Hero card: Karuma -->
     <div class="dest-card reveal">
-      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&fit=crop');"></div>
+      <div class="dest-card-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Karuma_Hydroelectric_Power_Station.jpg/1200px-Karuma_Hydroelectric_Power_Station.jpg');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Underground Powerhouse</div>
@@ -363,8 +379,9 @@
         <div class="dest-location">Kiryandongo District, Uganda</div>
       </div>
     </div>
+    <!-- Nalubaale -->
     <div class="dest-card reveal reveal-delay-1">
-      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80&fit=crop');"></div>
+      <div class="dest-card-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Nalubaale_Power_Station.jpg/800px-Nalubaale_Power_Station.jpg');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Hydroelectric Dam</div>
@@ -372,8 +389,9 @@
         <div class="dest-location">Jinja, Uganda</div>
       </div>
     </div>
+    <!-- Source of the Nile Bridge -->
     <div class="dest-card reveal reveal-delay-2">
-      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1590559899731-a382839e5549?w=800&q=80&fit=crop');"></div>
+      <div class="dest-card-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg/800px-Source_of_the_Nile_Bridge_from_Owen_Falls_Dam_Jinja_Oct_2019.jpg');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Cable-Stayed Bridge</div>
@@ -381,8 +399,9 @@
         <div class="dest-location">Jinja, Uganda</div>
       </div>
     </div>
+    <!-- Kampala–Entebbe Expressway -->
     <div class="dest-card reveal reveal-delay-2">
-      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&fit=crop');"></div>
+      <div class="dest-card-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Kampala_Entebbe_Expressway.jpg/800px-Kampala_Entebbe_Expressway.jpg');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Tolled Expressway</div>
@@ -390,8 +409,9 @@
         <div class="dest-location">Wakiso District, Uganda</div>
       </div>
     </div>
+    <!-- Bujagali -->
     <div class="dest-card reveal reveal-delay-3">
-      <div class="dest-card-bg" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&fit=crop');"></div>
+      <div class="dest-card-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Bujagali_Dam.jpg/800px-Bujagali_Dam.jpg');"></div>
       <div class="dest-card-overlay"></div><div class="dest-arrow">↗</div>
       <div class="dest-card-content">
         <div class="dest-type">Concrete Gravity Dam</div>
@@ -427,7 +447,7 @@
       <div class="exp-num">03 / 03</div>
       <svg class="exp-icon" viewBox="0 0 48 48" fill="none"><path d="M8 40 L24 8 L40 40 Z" stroke="currentColor" stroke-width="1" fill="none"/><line x1="16" y1="28" x2="32" y2="28" stroke="currentColor" stroke-width="0.5"/><line x1="20" y1="20" x2="28" y2="20" stroke="currentColor" stroke-width="0.5"/><circle cx="24" cy="36" r="2" stroke="currentColor" stroke-width="0.5"/></svg>
       <div class="exp-title">Drone & Aerial Surveys</div>
-      <p class="exp-desc">Commission professional photogrammetric surveys above Uganda's dams and bridges. Produce orthographic imagery of the Nile gorge alongside licensed operators — perspectives otherwise impossible to obtain.</p>
+      <p class="exp-desc">Commission professional photogrammetric surveys above Uganda's dams and bridges. Produce orthographic imagery of the Nile gorge alongside licensed operators — perspectives otherwise impossible.</p>
     </div>
   </div>
 </section>
@@ -450,11 +470,37 @@
     <div class="form-row"><label class="form-label">Full Name</label><input type="text" class="form-input" placeholder="Your name..."></div>
     <div class="form-row"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="your@address.com"></div>
     <div class="form-grid-2">
-      <div class="form-row"><label class="form-label">Structure Type</label><select class="form-select"><option value="">Select type</option><option>Hydropower Dams</option><option>Bridges & Crossings</option><option>Expressways & Roads</option><option>Tunnels & Underground</option><option>Airports & Aviation</option><option>Urban Infrastructure</option></select></div>
-      <div class="form-row"><label class="form-label">Group Size</label><select class="form-select"><option value="">Select</option><option>Solo</option><option>2–4 People</option><option>5–10 People</option><option>Corporate Group</option></select></div>
+      <div class="form-row"><label class="form-label">Structure Type</label>
+        <select class="form-select">
+          <option value="">Select type</option>
+          <option>Hydropower Dams</option>
+          <option>Bridges & Crossings</option>
+          <option>Expressways & Roads</option>
+          <option>Tunnels & Underground</option>
+          <option>Airports & Aviation</option>
+          <option>Urban Infrastructure</option>
+        </select>
+      </div>
+      <div class="form-row"><label class="form-label">Group Size</label>
+        <select class="form-select">
+          <option value="">Select</option>
+          <option>Solo</option>
+          <option>2–4 People</option>
+          <option>5–10 People</option>
+          <option>Corporate Group</option>
+        </select>
+      </div>
     </div>
     <div class="form-row"><label class="form-label">Preferred Region</label><input type="text" class="form-input" placeholder="e.g. Jinja, Kiryandongo, Kampala..."></div>
-    <div class="form-row"><label class="form-label">Your Engineering Background</label><select class="form-select"><option>Professional Engineer</option><option>Architecture / Design</option><option>Enthusiast / Amateur</option><option>Academic / Research</option><option>Student</option></select></div>
+    <div class="form-row"><label class="form-label">Your Engineering Background</label>
+      <select class="form-select">
+        <option>Professional Engineer</option>
+        <option>Architecture / Design</option>
+        <option>Enthusiast / Amateur</option>
+        <option>Academic / Research</option>
+        <option>Student</option>
+      </select>
+    </div>
     <button class="submit-btn">Submit Expedition Enquiry →</button>
   </div>
 </section>
@@ -470,7 +516,7 @@
       <div class="testimonial-role">Senior Hydraulic Engineer — UEGCL, Kampala</div>
     </div>
     <div class="testimonial reveal reveal-delay-2">
-      <p class="testimonial-text">"Walking the crest of Nalubaale Dam — seventy years of Nile hydropower beneath your feet — gave me a profound new appreciation for what the engineers of 1954 achieved here."</p>
+      <p class="testimonial-text">"Walking the crest of Nalubaale Dam — seventy years of Nile hydropower beneath your feet — gave me a profound new appreciation for what the engineers of 1954 built here."</p>
       <div class="testimonial-author">Prof. James Otieno</div>
       <div class="testimonial-role">Chair of Civil Engineering — Makerere University</div>
     </div>
@@ -562,9 +608,29 @@
     if (e.key === 'ArrowRight') goTo(current + 1);
     if (e.key === 'ArrowLeft') goTo(current - 1);
   });
-
   timer = setTimeout(() => goTo(1), 6000);
 
+  // Image fallbacks — if a Wikimedia image fails to load, swap to a reliable Unsplash stand-in
+  const fallbacks = {
+    0: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&q=80&fit=crop',
+    1: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1600&q=80&fit=crop',
+    2: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?w=1600&q=80&fit=crop',
+    3: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&fit=crop',
+    4: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1600&q=80&fit=crop',
+  };
+  document.querySelectorAll('.slide-img, .dest-card-bg').forEach((el, i) => {
+    const url = el.style.backgroundImage.replace(/url\(['"]?(.*?)['"]?\)/, '$1');
+    const img = new Image();
+    img.onerror = () => {
+      const fallbackIdx = i < 5 ? i : i - 5;
+      if (fallbacks[fallbackIdx]) {
+        el.style.backgroundImage = `url('${fallbacks[fallbackIdx]}')`;
+      }
+    };
+    img.src = url;
+  });
+
+  // SCROLL REVEALS
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
